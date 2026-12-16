@@ -9,7 +9,7 @@ DATA = RACINE / "data.yaml"
 EPOCHS = 10
 
 def main():
-    model = YOLO("yolov8n.pt")             # petit modèle pré-entraîné (téléchargé au 1er lancement)
+    model = YOLO("yolov8n.yaml")              
 
     debut = datetime.now()
     print(f"=== Début de l'entraînement : {debut:%d/%m/%Y %H:%M:%S} ===", flush=True)
@@ -22,7 +22,7 @@ def main():
         batch=8,
         classes=[5],
         project=str(RACINE / "runs"),
-        name="finetuning_mug",
+        name="from_scratch_mug",
     )
 
     duree = time.perf_counter() - t0
