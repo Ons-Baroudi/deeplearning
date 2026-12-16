@@ -1,0 +1,21 @@
+train: dataset/train/images
+val: dataset/test/images
+
+nc: 16
+names:
+  0: Plushy
+  1: Perfume
+  2: Cup
+  3: Headphones
+  4: Hat
+  5: Mug
+  6: A-sign
+  7: Feutre
+  8: Ointment
+  9: Book
+  10: Lock
+  11: Armband
+  12: M&M's
+  13: Bottle
+  14: Exit
+  15: Ointment2
