@@ -6,10 +6,10 @@ from ultralytics import YOLO
 
 RACINE = Path(__file__).resolve().parent.parent       # dossier deeplearning
 DATA = RACINE / "data.yaml"
-EPOCHS = 1
+EPOCHS = 10
 
 def main():
-    model = YOLO("yolo11n.pt")            # petit modèle pré-entraîné (téléchargé au 1er lancement)
+    model = YOLO("yolov8n.pt")             # petit modèle pré-entraîné (téléchargé au 1er lancement)
 
     debut = datetime.now()
     print(f"=== Début de l'entraînement : {debut:%d/%m/%Y %H:%M:%S} ===", flush=True)
@@ -18,10 +18,11 @@ def main():
     model.train(
         data=str(DATA),
         epochs=EPOCHS,                         # 1 pour tester, 50 ensuite
-        imgsz=640,
+        imgsz=320,
         batch=8,
+        classes=[5],
         project=str(RACINE / "runs"),
-        name="mug",
+        name="finetuning_mug",
     )
 
     duree = time.perf_counter() - t0
